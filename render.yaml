@@ -1,0 +1,10 @@
+# Tells Render (the hosting service) how to build and run this API.
+services:
+  - type: web
+    name: fengshui-suanming-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # 0.0.0.0 = accept visitors from the internet; $PORT = the port Render gives us
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /
