@@ -4,6 +4,9 @@ A RESTful API that turns your birth date, time and gender into a **BaZi (八字,
 
 Built with **Python 3.12**, **FastAPI**, and **[lunar_python](https://github.com/6tail/lunar-python)** for accurate Chinese-calendar and solar-term calculations.
 
+**🔴 Live demo:** https://fengshui-suanming-api.onrender.com/docs
+*(free hosting: the first request after a quiet spell can take ~1 minute while the server wakes up)*
+
 > For entertainment and cultural learning only.
 
 ## Example
