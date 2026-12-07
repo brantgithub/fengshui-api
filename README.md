@@ -9,7 +9,94 @@ Built with **Python 3.12**, **FastAPI**, and **[lunar_python](https://github.com
 
 > For entertainment and cultural learning only.
 
-## Example
+## How to use it
+
+No sign-up or API key needed. Base URL:
+
+```
+https://fengshui-suanming-api.onrender.com
+```
+
+### Option 1: In your browser (no code)
+
+1. Open **https://fengshui-suanming-api.onrender.com/docs**
+2. Click **POST /api/v1/readings** → **Try it out**
+3. Edit the birth details and click **Execute**
+
+### Option 2: Command line (curl)
+
+```bash
+curl -X POST https://fengshui-suanming-api.onrender.com/api/v1/readings \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Alex", "birth_date": "1990-06-15", "birth_time": "08:30", "gender": "female"}'
+```
+
+Zodiac lookup:
+
+```bash
+curl https://fengshui-suanming-api.onrender.com/api/v1/zodiac/2026
+```
+
+### Option 3: Python
+
+```python
+import requests
+
+response = requests.post(
+    "https://fengshui-suanming-api.onrender.com/api/v1/readings",
+    json={
+        "name": "Alex",
+        "birth_date": "1990-06-15",
+        "birth_time": "08:30",
+        "gender": "female",
+    },
+    timeout=90,
+)
+reading = response.json()
+print(reading["summary"])
+```
+
+A fuller script that prints the request and a formatted reading is in [`examples/call_api.py`](examples/call_api.py).
+
+### Option 4: JavaScript
+
+```javascript
+const response = await fetch(
+  "https://fengshui-suanming-api.onrender.com/api/v1/readings",
+  {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      name: "Alex",
+      birth_date: "1990-06-15",
+      birth_time: "08:30",
+      gender: "female",
+    }),
+  }
+);
+const reading = await response.json();
+console.log(reading.summary);
+```
+
+### Request fields
+
+| Field | Required | Format | Notes |
+|---|---|---|---|
+| `birth_date` | ✅ | `YYYY-MM-DD` | 1900 or later, not in the future |
+| `gender` | ✅ | `"male"` or `"female"` | Sets the direction of the 10-year luck pillars |
+| `birth_time` | | `HH:MM` (24-hour, local time) | Leave out if unknown; the hour pillar is skipped |
+| `name` | | text, max 50 characters | Used in the summary |
+
+### Status codes
+
+| Code | Meaning |
+|---|---|
+| `200` | Success: your reading is in the response body |
+| `422` | Invalid input; the `detail` field says which field is wrong and why |
+
+> ⏳ Hosted on a free plan: if nobody has used it for a while, the first request can take up to ~1 minute while the server wakes up. Later requests are fast.
+
+## Example request & response
 
 ```http
 POST /api/v1/readings
