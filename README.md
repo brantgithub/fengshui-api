@@ -56,7 +56,37 @@ reading = response.json()
 print(reading["summary"])
 ```
 
-A fuller script that prints the request and a formatted reading is in [`examples/call_api.py`](examples/call_api.py).
+Output:
+
+```text
+Alex is a Yin Metal Day Master - a polished jewel. The chart is strongest in Water and lightest in Wood, so Feng Shui suggests welcoming more Wood: try green, teal tones and facing East or Southeast.
+```
+
+A fuller script that prints the request and a formatted reading is in [`examples/call_api.py`](examples/call_api.py). Running `python examples/call_api.py` gives:
+
+```text
+>>> POST https://fengshui-suanming-api.onrender.com/api/v1/readings
+{
+  "name": "Alex",
+  "birth_date": "1990-06-15",
+  "birth_time": "08:30",
+  "gender": "female"
+}
+
+<<< 200 OK
+
+Four Pillars
+  year   庚午  Geng Wu    Horse
+  month  壬午  Ren Wu     Horse
+  day    辛亥  Xin Hai    Pig
+  hour   壬辰  Ren Chen   Dragon
+
+Day Master:   辛 Yin Metal - A polished jewel
+Elements:     {'Wood': 0, 'Fire': 2, 'Earth': 1, 'Metal': 2, 'Water': 3}
+Lucky colors: green, teal  |  facing East, Southeast
+
+Alex is a Yin Metal Day Master - a polished jewel. The chart is strongest in Water and lightest in Wood, so Feng Shui suggests welcoming more Wood: try green, teal tones and facing East or Southeast.
+```
 
 ### Option 4: JavaScript
 
